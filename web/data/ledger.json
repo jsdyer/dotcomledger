@@ -1,0 +1,350 @@
+{
+  "reviewed": "2026-12-24",
+  "units": "US$ thousands",
+  "sources": {
+    "amazon-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000119312504029488/d10k.htm",
+      "label": "2003 Form 10-K · Selected consolidated financial data"
+    },
+    "ebay-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1065088/000089161804000676/f96707ore10vk.htm",
+      "label": "2003 Form 10-K · Selected consolidated financial data"
+    },
+    "google-2004": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1288776/000119312504143377/d424b4.htm",
+      "label": "2004 prospectus · Selected consolidated financial data"
+    },
+    "netflix-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312504031416/d10k.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "priceline-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1075531/000110465904007430/a04-3266_110k.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "webvan-2000": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1092657/000101287001001485/0001012870-01-001485.txt",
+      "label": "2000 Form 10-K · Selected consolidated financial data"
+    },
+    "yahoo-2001": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1011006/000091205702010181/a2073074z10-k.htm",
+      "label": "2001 Form 10-K · Consolidated statements of operations"
+    },
+    "yahoo-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1011006/000104746904005976/a2129700z10-k.htm",
+      "label": "2003 Form 10-K · Consolidated statements of operations"
+    }
+  },
+  "companies": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "model": "Online retail",
+      "note": "Amazon recorded the selling price of merchandise it sold directly. For third-party sales it generally recorded a commission.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 1639839,
+          "operating": -605755,
+          "net": -719968,
+          "source": "amazon-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 2761983,
+          "operating": -863880,
+          "net": -1411273,
+          "source": "amazon-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 3122433,
+          "operating": -412257,
+          "net": -567277,
+          "source": "amazon-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 3932936,
+          "operating": 64124,
+          "net": -149132,
+          "source": "amazon-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 5263699,
+          "operating": 270595,
+          "net": 35282,
+          "source": "amazon-2003"
+        }
+      ]
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "model": "Online auctions",
+      "note": "eBay earned fees on listings and transactions. The total value of goods traded through the marketplace was much larger than its revenue.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 224724,
+          "operating": -3373,
+          "net": 9567,
+          "source": "ebay-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 431424,
+          "operating": 34994,
+          "net": 48294,
+          "source": "ebay-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 748821,
+          "operating": 140426,
+          "net": 90448,
+          "source": "ebay-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 1214100,
+          "operating": 354197,
+          "net": 249891,
+          "source": "ebay-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 2165096,
+          "operating": 629241,
+          "net": 441771,
+          "source": "ebay-2003"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "model": "Search and advertising",
+      "note": "Google disclosed its early results in its IPO prospectus. A very small revenue base in 1999 magnifies the loss per $100.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 220,
+          "operating": -6516,
+          "net": -6076,
+          "source": "google-2004"
+        },
+        {
+          "year": 2000,
+          "revenue": 19108,
+          "operating": -14737,
+          "net": -14690,
+          "source": "google-2004"
+        },
+        {
+          "year": 2001,
+          "revenue": 86426,
+          "operating": 10964,
+          "net": 6985,
+          "source": "google-2004"
+        },
+        {
+          "year": 2002,
+          "revenue": 439508,
+          "operating": 186466,
+          "net": 99656,
+          "source": "google-2004"
+        },
+        {
+          "year": 2003,
+          "revenue": 1465934,
+          "operating": 342464,
+          "net": 105648,
+          "source": "google-2004"
+        }
+      ]
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "model": "DVD rentals by mail",
+      "note": "This was the DVD era. Members kept a queue of films and mailed discs back in prepaid envelopes.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 5006,
+          "operating": -30135,
+          "net": -29949,
+          "source": "netflix-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 35894,
+          "operating": -58468,
+          "net": -58274,
+          "source": "netflix-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 75912,
+          "operating": -37791,
+          "net": -39182,
+          "source": "netflix-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 152806,
+          "operating": -10673,
+          "net": -20948,
+          "source": "netflix-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 272243,
+          "operating": 4472,
+          "net": 6512,
+          "source": "netflix-2003"
+        }
+      ]
+    },
+    {
+      "id": "priceline",
+      "name": "Priceline",
+      "model": "Online travel",
+      "note": "Priceline could record the full selling price on merchant bookings and just a fee on agency bookings. The mix matters when comparing margins.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 482410,
+          "operating": -1062210,
+          "net": -1055090,
+          "source": "priceline-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 1235396,
+          "operating": -322274,
+          "net": -315145,
+          "source": "priceline-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 1171753,
+          "operating": -13887,
+          "net": -7303,
+          "source": "priceline-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 1003606,
+          "operating": -23324,
+          "net": -19184,
+          "source": "priceline-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 863661,
+          "operating": 8018,
+          "net": 11916,
+          "source": "priceline-2003"
+        }
+      ]
+    },
+    {
+      "id": "webvan",
+      "name": "Webvan",
+      "model": "Grocery delivery",
+      "note": "Webvan began selling groceries in June 1999. Its launch year includes startup expenses and only part of a year of sales.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 13305,
+          "operating": -153893,
+          "net": -144569,
+          "source": "webvan-2000"
+        },
+        {
+          "year": 2000,
+          "revenue": 178456,
+          "operating": -479191,
+          "net": -453289,
+          "source": "webvan-2000"
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo!",
+      "model": "Portal and advertising",
+      "note": "Yahoo! sold advertising alongside other services. Compare operating and net results to see how much changed below the operating line.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 591786,
+          "operating": 48493,
+          "net": 47811,
+          "source": "yahoo-2001"
+        },
+        {
+          "year": 2000,
+          "revenue": 1110178,
+          "operating": 297820,
+          "net": 70776,
+          "source": "yahoo-2001"
+        },
+        {
+          "year": 2001,
+          "revenue": 717422,
+          "operating": -158270,
+          "net": -92788,
+          "source": "yahoo-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 953067,
+          "operating": 88188,
+          "net": 42815,
+          "source": "yahoo-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 1625097,
+          "operating": 295666,
+          "net": 237879,
+          "source": "yahoo-2003"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "label": "Amazon vs eBay",
+      "company": "amazon",
+      "vs": "ebay",
+      "year": 2000,
+      "metric": "net"
+    },
+    {
+      "label": "Search rivals",
+      "company": "google",
+      "vs": "yahoo",
+      "year": 2001,
+      "metric": "net"
+    },
+    {
+      "label": "Delivering DVDs and groceries",
+      "company": "netflix",
+      "vs": "webvan",
+      "year": 2000,
+      "metric": "operating"
+    },
+    {
+      "label": "Turning a profit",
+      "company": "priceline",
+      "vs": "amazon",
+      "year": 2003,
+      "metric": "net"
+    }
+  ]
+}

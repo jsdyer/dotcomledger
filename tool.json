@@ -1,16 +1,30 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "dotcomledger",
+  "title": "Dot-com Ledger",
+  "description": "Compare what Amazon, eBay and other early web companies earned or lost for every $100 of revenue through the dot-com boom and bust.",
+  "category": "disclosures",
+  "tags": [
+    "Internet history",
+    "dot-com bubble",
+    "SEC filings",
+    "company earnings",
+    "revenue",
+    "profit margin",
+    "Amazon",
+    "eBay",
+    "Webvan",
+    "Netflix",
+    "Google",
+    "Yahoo",
+    "Priceline"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/dotcomledger/",
+  "source": "https://github.com/jsdyer/dotcomledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Selected annual results for 1999–2003 from company reports and Google’s IPO prospectus filed with the US Securities and Exchange Commission."
   }
 }
