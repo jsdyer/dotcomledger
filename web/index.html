@@ -44,7 +44,8 @@
     <p id="difference" aria-live="polite"></p>
   </section>
   <div class="row actions">
-    <p id="explain"></p><button id="share">Copy comparison link</button>
+    <p id="explain"></p>
+    <button id="showAtlas">All companies ↓</button><button id="share">Copy comparison link</button>
     <input id="link" aria-label="Copy this comparison link" readonly hidden>
   </div>
   <section class="panel" aria-labelledby="timeline">
@@ -52,6 +53,33 @@
     <p id="historyCaption"></p>
     <div id="history"></div>
     <p class="muted">A dash marks a missing annual record. Only years covered by both companies can be selected.</p>
+  </section>
+  <section class="panel" id="atlas" aria-labelledby="atlasTitle" tabindex="-1">
+    <div class="row">
+      <h2 id="atlasTitle">Who turned a profit?</h2>
+      <div class="lenses">
+        <label>Show
+          <select id="atlasFilter">
+            <option value="all">All companies</option>
+            <option value="recovery">Loss to profit</option>
+            <option value="decline">Profit to loss</option>
+            <option value="split">Net and operating disagree</option>
+          </select>
+        </label>
+        <label>Result
+          <select id="atlasMetric"><option value="net">Net income</option><option value="operating">Operating income</option></select>
+        </label>
+      </div>
+    </div>
+    <p id="atlasSummary" role="status"></p>
+    <div class="row key">
+      <span><b class="plus">+ Profit</b>　<b class="minus">− Loss</b>　0 Even　· Missing</span>
+      <span class="wideKey">US$ per $100 of revenue</span>
+    </div>
+    <div class="gridScroll">
+      <table aria-labelledby="atlasTitle" aria-describedby="atlasHelp" id="atlasTable"></table>
+    </div>
+    <p class="muted" id="atlasHelp">Select a result to compare that company and year. Use the arrow keys within a row. The last row counts profitable companies among those shown with a record that year.</p>
   </section>
   <section class="panel" aria-labelledby="peers">
     <div class="row"><h2 id="peers"></h2><a id="download" download="dotcom-ledger.csv">All years · CSV ↓</a></div>

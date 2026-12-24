@@ -53,3 +53,36 @@ export function csv(d) {
   return ['company,year_ended_dec_31,revenue_usd_thousands,operating_result_usd_thousands,net_result_usd_thousands,operating_per_100,net_per_100,source,reviewed',
     ...rows.map(r=>r.map(cell).join(','))].join('\r\n')+'\r\n'
 }
+
+// Keep the full time series for a matching company so the year before a turn
+// stays visible. A missing year or a zero is neither a loss nor a profit.
+export function profitMap(d, metric, filter='all') {
+  const calendar=years(d)
+  function point(c,year) {
+    const r=record(c,year)
+    if(!r) return null
+    const prior=record(c,year-1)?.[metric]
+    const value=r[metric]
+    const split=Math.sign(r.net)*Math.sign(r.operating)===-1
+    const match=filter==='split' ? split :
+                filter==='recovery' ? prior<0 && value>0 :
+                filter==='decline' ? prior>0 && value<0 : false
+    return {r, value:ratio(r,metric), match, split}
+  }
+  const rows=d.companies.map(c=>({c,points:calendar.map(y=>point(c,y))}))
+    .filter(row=>filter==='all'||row.points.some(p=>p?.match))
+    .sort((a,b)=>a.c.name.localeCompare(b.c.name,'en'))
+  const columns=calendar.map((year,i)=>{
+    const points=rows.map(row=>row.points[i]).filter(Boolean)
+    return {year,profits:points.filter(p=>p.value>0).length,reported:points.length}
+  })
+  return {rows,columns,hits:rows.flatMap(row=>row.points).filter(p=>p?.match).length}
+}
+
+// Prefer the current base as peer, but never change the requested year to
+// accommodate it. Every covered year has at least two issuers by validation.
+export function mapComparison(d,state,company,year) {
+  const peers=[state.company,state.vs,...d.companies.map(c=>c.id)]
+  const vs=peers.find(id=>id!==company && record(firm(d,id),year))
+  return {...state,company,year,vs}
+}

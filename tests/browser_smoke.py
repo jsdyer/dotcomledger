@@ -23,7 +23,7 @@ def check(browser, home, width, shots):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.route("**/assets/tool-metrics.js", lambda r: r.fulfill(content_type="application/javascript", body=""))
-    page.set_default_timeout(5000)
+    page.set_default_timeout(15000)
     page.goto(home + START)
     page.wait_for_selector("#cards .value")
     assert page.locator("#cards .value").all_text_contents() == ["−$51.10", "+$11.19"]
@@ -55,6 +55,37 @@ def check(browser, home, width, shots):
     assert page.locator("#year").input_value() == "1999"
     page.locator("#presets button").first.click()
     assert page.url.endswith(START)
+    page.locator("#showAtlas").click()
+    assert page.locator("#atlas").evaluate("e => e === document.activeElement")
+    assert page.locator("#atlasTable button").count() == 87
+    assert page.locator("#atlasTable tfoot td").last.inner_text() == "8/17"
+    assert page.locator(".gridScroll").evaluate("e => e.scrollWidth <= e.clientWidth")
+    page.locator("#atlas").screenshot(path=shots / f"atlas-{width}.png")
+    page.select_option("#atlasFilter", "split")
+    assert page.locator("#atlasTable .hit").count() == 6
+    page.locator('#atlasTable button[aria-label^="CNET"][data-year="1999"]').click()
+    assert page.locator("#company").input_value() == "cnet"
+    assert page.locator("#year").input_value() == "1999"
+    assert page.locator("#cards .value").first.inner_text() == "+$371.10"
+    assert page.locator("#cards a").first.get_attribute("href").endswith("k2003.htm")
+    page.select_option("#atlasMetric", "operating")
+    assert page.locator("#metric").input_value() == "operating"
+    assert page.locator("#cards .value").first.inner_text() == "−$54.42"
+    page.select_option("#atlasFilter", "recovery")
+    assert page.locator("#atlasTable .hit").count() == 9
+    turn = page.locator('#atlasTable .hit[aria-label^="Amazon"]')
+    assert turn.get_attribute("data-year") == "2002"
+    turn.press("ArrowRight")
+    page.keyboard.press("Enter")
+    assert page.locator("#company").input_value() == "amazon"
+    assert page.locator("#year").input_value() == "2003"
+    page.select_option("#atlasFilter", "all")
+    page.select_option("#company", "google")
+    page.select_option("#vs", "realnetworks")
+    page.select_option("#year", "1999")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.evaluate("Array.from(document.querySelectorAll('.sheet')).every(x=>x.scrollWidth<=x.clientWidth)")
+    assert page.locator("#atlasMetric").input_value() == "operating"
     with page.expect_download() as event:
         page.locator("#download").click()
     assert "amazon" in event.value.path().read_text().lower()

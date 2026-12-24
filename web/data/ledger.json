@@ -33,6 +33,70 @@
     "yahoo-2003": {
       "url": "https://www.sec.gov/Archives/edgar/data/1011006/000104746904005976/a2129700z10-k.htm",
       "label": "2003 Form 10-K · Consolidated statements of operations"
+    },
+    "akamai-2001": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1086222/000095013502001140/b42039ate10-k405.htm",
+      "label": "2001 Form 10-K · Consolidated statements of operations"
+    },
+    "akamai-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1086222/000095013504001174/b48973ate10vk.htm",
+      "label": "2003 Form 10-K · Consolidated statements of operations"
+    },
+    "askjeeves-2001": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1054298/000091205702008214/a2071701z10-k.htm",
+      "label": "2001 Form 10-K · Selected consolidated financial data"
+    },
+    "askjeeves-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1054298/000095014904000507/f96778e10vk.htm",
+      "label": "2003 Form 10-K · Consolidated statements of operations"
+    },
+    "cnet-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1015577/000101557704000021/k2003.htm",
+      "label": "2003 Form 10-K · Selected consolidated financial data"
+    },
+    "doubleclick-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1049480/000095012304003112/y93238e10vk.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "earthlink-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1102541/000104746904006816/a2130097z10-k.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "infospace-2001": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1068875/000103221002000470/d10k.htm",
+      "label": "2001 Form 10-K · Consolidated statements of operations and comprehensive loss"
+    },
+    "infospace-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1068875/000119312504037728/d10k.htm",
+      "label": "2003 Form 10-K · Consolidated statements of operations and comprehensive loss"
+    },
+    "ivillage-2001": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1074767/000112528202000995/b317399_10k.txt",
+      "label": "2001 Form 10-K · Consolidated statements of operations"
+    },
+    "ivillage-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1074767/000112528204001366/b331061_10k.txt",
+      "label": "2003 Form 10-K · Consolidated statements of operations"
+    },
+    "monster-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1020416/000104746904006735/a2130074z10-k.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "overstock-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1130713/000104746904005489/a2129464z10-k.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "realnetworks-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1046327/000095012404000919/v96101e10vk.htm",
+      "label": "2003 Form 10-K · Selected financial data"
+    },
+    "verisign-2001": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000101287002001292/d10k.txt",
+      "label": "2001 Form 10-K · Selected financial data"
+    },
+    "verisign-2003": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1014473/000119312504041888/d10k.htm",
+      "label": "2003 Form 10-K · Consolidated statements of operations"
     }
   },
   "companies": [
@@ -315,6 +379,479 @@
           "source": "yahoo-2003"
         }
       ]
+    },
+    {
+      "id": "akamai",
+      "name": "Akamai",
+      "model": "Content delivery",
+      "note": "Akamai delivered sites and media over its network. In 2001 it wrote down nearly $1.91 billion of goodwill from acquisitions. That charge is part of the operating loss.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 3986,
+          "operating": -56438,
+          "net": -57559,
+          "source": "akamai-2001"
+        },
+        {
+          "year": 2000,
+          "revenue": 89766,
+          "operating": -899582,
+          "net": -885785,
+          "source": "akamai-2001"
+        },
+        {
+          "year": 2001,
+          "revenue": 163214,
+          "operating": -2413898,
+          "net": -2435512,
+          "source": "akamai-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 144976,
+          "operating": -182536,
+          "net": -204437,
+          "source": "akamai-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 161259,
+          "operating": -11155,
+          "net": -29281,
+          "source": "akamai-2003"
+        }
+      ]
+    },
+    {
+      "id": "askjeeves",
+      "name": "Ask Jeeves",
+      "model": "Web search",
+      "note": "The earlier report includes Jeeves Solutions in revenue and operating results. The 2003 report treats that division as discontinued for 2001–03. Its results still count toward net income.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 22027,
+          "operating": -54907,
+          "net": -52929,
+          "source": "askjeeves-2001"
+        },
+        {
+          "year": 2000,
+          "revenue": 95700,
+          "operating": -190048,
+          "net": -189606,
+          "source": "askjeeves-2001"
+        },
+        {
+          "year": 2001,
+          "revenue": 51569,
+          "operating": -426341,
+          "net": -425258,
+          "source": "askjeeves-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 65048,
+          "operating": -12936,
+          "net": -21303,
+          "source": "askjeeves-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 107292,
+          "operating": 18978,
+          "net": 26049,
+          "source": "askjeeves-2003"
+        }
+      ]
+    },
+    {
+      "id": "cnet",
+      "name": "CNET",
+      "model": "Technology media",
+      "note": "In 1999 CNET booked a $541.2 million gain on its stake in Snap.com. Selling part of its Vignette holding added another $172.3 million. Both gains helped turn an operating loss into a net profit.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 112345,
+          "operating": -61138,
+          "net": 416908,
+          "source": "cnet-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 264019,
+          "operating": -316858,
+          "net": -483980,
+          "source": "cnet-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 285805,
+          "operating": -1867125,
+          "net": -1989488,
+          "source": "cnet-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 236957,
+          "operating": -381314,
+          "net": -360585,
+          "source": "cnet-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 246240,
+          "operating": -20816,
+          "net": -26290,
+          "source": "cnet-2003"
+        }
+      ]
+    },
+    {
+      "id": "doubleclick",
+      "name": "DoubleClick",
+      "model": "Online advertising",
+      "note": "DoubleClick sold its European and North American media businesses in 2002. By 2003 the company reported a net profit on just over half its 2000 revenue.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 258294,
+          "operating": -58715,
+          "net": -55821,
+          "source": "doubleclick-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 505611,
+          "operating": -189117,
+          "net": -155981,
+          "source": "doubleclick-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 405647,
+          "operating": -283419,
+          "net": -265828,
+          "source": "doubleclick-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 300198,
+          "operating": -154780,
+          "net": -117890,
+          "source": "doubleclick-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 271337,
+          "operating": 12851,
+          "net": 16918,
+          "source": "doubleclick-2003"
+        }
+      ]
+    },
+    {
+      "id": "earthlink",
+      "name": "EarthLink",
+      "model": "Internet access",
+      "note": "EarthLink sold dial-up and broadband access. Revenue more than doubled across these five years, but the company still recorded a net loss in each one.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 670433,
+          "operating": -195680,
+          "net": -173694,
+          "source": "earthlink-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 986630,
+          "operating": -394801,
+          "net": -345922,
+          "source": "earthlink-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 1244928,
+          "operating": -356530,
+          "net": -341061,
+          "source": "earthlink-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 1357421,
+          "operating": -160021,
+          "net": -148033,
+          "source": "earthlink-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 1401930,
+          "operating": -66964,
+          "net": -62194,
+          "source": "earthlink-2003"
+        }
+      ]
+    },
+    {
+      "id": "infospace",
+      "name": "InfoSpace",
+      "model": "Search and payments",
+      "note": "InfoSpace ran Dogpile and WebCrawler as well as the Authorize.Net payments service. A change in accounting added $206.6 million to the 2002 net loss.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 71980,
+          "operating": -102544,
+          "net": -80202,
+          "source": "infospace-2001"
+        },
+        {
+          "year": 2000,
+          "revenue": 214530,
+          "operating": -304142,
+          "net": -282412,
+          "source": "infospace-2001"
+        },
+        {
+          "year": 2001,
+          "revenue": 161921,
+          "operating": -407430,
+          "net": -502079,
+          "source": "infospace-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 136142,
+          "operating": -124677,
+          "net": -345250,
+          "source": "infospace-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 160054,
+          "operating": -1881,
+          "net": -6319,
+          "source": "infospace-2003"
+        }
+      ]
+    },
+    {
+      "id": "ivillage",
+      "name": "iVillage",
+      "model": "Online communities",
+      "note": "The 1999 and 2000 net losses include discontinued operations such as iBaby. In 2000, an impairment charge of $98.1 million for goodwill also weighed on the operating result.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 36576,
+          "operating": -86486,
+          "net": -93001,
+          "source": "ivillage-2001"
+        },
+        {
+          "year": 2000,
+          "revenue": 76352,
+          "operating": -171444,
+          "net": -191428,
+          "source": "ivillage-2001"
+        },
+        {
+          "year": 2001,
+          "revenue": 60041,
+          "operating": -50868,
+          "net": -48465,
+          "source": "ivillage-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 59423,
+          "operating": -25132,
+          "net": -33936,
+          "source": "ivillage-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 55221,
+          "operating": -28648,
+          "net": -27129,
+          "source": "ivillage-2003"
+        }
+      ]
+    },
+    {
+      "id": "monster",
+      "name": "Monster",
+      "model": "Recruiting and ads",
+      "note": "Monster Worldwide included both Monster.com and advertising businesses. It spun off Hudson Highland Group in 2003. Losses from discontinued operations pushed the 2003 net result below zero.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 470767,
+          "operating": 53284,
+          "net": 8158,
+          "source": "monster-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 751053,
+          "operating": 96713,
+          "net": 50863,
+          "source": "monster-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 874574,
+          "operating": 144157,
+          "net": 69020,
+          "source": "monster-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 700540,
+          "operating": -6650,
+          "net": -534896,
+          "source": "monster-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 679640,
+          "operating": 24805,
+          "net": -81864,
+          "source": "monster-2003"
+        }
+      ]
+    },
+    {
+      "id": "overstock",
+      "name": "Overstock",
+      "model": "Online retail",
+      "note": "In July 2003 Overstock took on the risk of returned merchandise from fulfillment partners. It began counting the full price of those sales, excluding travel. Earlier figures counted a commission.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 1835,
+          "operating": -8372,
+          "net": -8357,
+          "source": "overstock-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 25523,
+          "operating": -21447,
+          "net": -21312,
+          "source": "overstock-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 40003,
+          "operating": -13567,
+          "net": -13806,
+          "source": "overstock-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 91784,
+          "operating": -4054,
+          "net": -4560,
+          "source": "overstock-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 238945,
+          "operating": -12387,
+          "net": -11887,
+          "source": "overstock-2003"
+        }
+      ]
+    },
+    {
+      "id": "realnetworks",
+      "name": "RealNetworks",
+      "model": "Streaming media",
+      "note": "Other income of nearly $10 million more than covered the 1999 operating loss. By 2003, services had overtaken software licences as the largest source of revenue.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 131242,
+          "operating": -3040,
+          "net": 6926,
+          "source": "realnetworks-2003"
+        },
+        {
+          "year": 2000,
+          "revenue": 241538,
+          "operating": -126026,
+          "net": -110121,
+          "source": "realnetworks-2003"
+        },
+        {
+          "year": 2001,
+          "revenue": 188905,
+          "operating": -65324,
+          "net": -74763,
+          "source": "realnetworks-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 182679,
+          "operating": -31654,
+          "net": -38353,
+          "source": "realnetworks-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 202377,
+          "operating": -20863,
+          "net": -21451,
+          "source": "realnetworks-2003"
+        }
+      ]
+    },
+    {
+      "id": "verisign",
+      "name": "VeriSign",
+      "model": "Domains and security",
+      "note": "In 2001 VeriSign reported $13.57 billion in amortization and impairment of goodwill and other intangible assets. These charges help explain a loss many times larger than revenue.",
+      "years": [
+        {
+          "year": 1999,
+          "revenue": 84776,
+          "operating": -3310,
+          "net": 3955,
+          "source": "verisign-2001"
+        },
+        {
+          "year": 2000,
+          "revenue": 474766,
+          "operating": -3200309,
+          "net": -3115474,
+          "source": "verisign-2001"
+        },
+        {
+          "year": 2001,
+          "revenue": 983564,
+          "operating": -13410826,
+          "net": -13355952,
+          "source": "verisign-2003"
+        },
+        {
+          "year": 2002,
+          "revenue": 1221668,
+          "operating": -4801633,
+          "net": -4961297,
+          "source": "verisign-2003"
+        },
+        {
+          "year": 2003,
+          "revenue": 1054780,
+          "operating": -228250,
+          "net": -259879,
+          "source": "verisign-2003"
+        }
+      ]
     }
   ],
   "presets": [
@@ -345,6 +882,20 @@
       "vs": "amazon",
       "year": 2003,
       "metric": "net"
+    },
+    {
+      "label": "CNET and RealNetworks",
+      "company": "cnet",
+      "vs": "realnetworks",
+      "year": 1999,
+      "metric": "net"
+    },
+    {
+      "label": "Ask Jeeves vs Google",
+      "company": "askjeeves",
+      "vs": "google",
+      "year": 2003,
+      "metric": "operating"
     }
   ]
 }

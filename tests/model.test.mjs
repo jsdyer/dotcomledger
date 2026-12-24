@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {compare,csv,ratio,selection,shareKey,validate,years} from '../web/model.mjs'
+import {compare,csv,profitMap,mapComparison,ratio,selection,shareKey,validate,years} from '../web/model.mjs'
 const data=JSON.parse(fs.readFileSync(new URL('../web/data/ledger.json',import.meta.url)))
 const get=(value='')=>compare(data,selection(data,value))
 test('published source references and examples pass validation',()=>{
@@ -26,7 +26,7 @@ test('extreme losses are preserved and the comparison uses matching years',()=>{
   assert.ok(q.pair[0].value < -100)
   assert.equal(ratio({net:0,revenue:1},'net'),0)
   assert.ok(get('#year=2003').ranking.every(c=>c.id!=='webvan'))
-  assert.equal(get('#year=2003').ranking[0].id,'ebay')
+  assert.equal(get('#year=2003').ranking[0].id,'askjeeves')
 })
 test('arbitrary fragments cannot create records or name a prototype property',()=>{
   const a=selection(data,'#company=foo&vs=%3Cscript%3E&year=1e999&metric=constructor')
@@ -57,4 +57,54 @@ test('incomplete, duplicate and malformed accounting inputs fail validation',()=
   const d=structuredClone(data)
   d.companies.push(d.companies[0])
   assert.throws(()=>validate(d))
+})
+test('net and operating income are separate, including earnings outside operations',()=>{
+  const [cnet,real]=get('#company=cnet&vs=realnetworks&year=1999&metric=net').pair
+  assert.equal(cnet.value.toFixed(2),'371.10')
+  assert.equal(ratio(cnet.r,'operating').toFixed(2),'-54.42')
+  assert.equal(real.r.net,6926)
+  assert.equal(real.r.operating,-3040)
+  // Retain losses before preferred dividends and after discontinued operations.
+  assert.equal(get('#company=infospace&year=1999').pair[0].r.net,-80202)
+  assert.equal(get('#company=ivillage&year=1999').pair[0].r.net,-93001)
+  assert.equal(get('#company=askjeeves&year=2003').pair[0].r.net,26049)
+})
+test('profit map keeps missing coverage out of the denominator',()=>{
+  const {rows,columns}=profitMap(data,'net')
+  assert.equal(rows.length,data.companies.length)
+  assert.deepEqual(columns.map(c=>[c.year,c.profits,c.reported]),[
+    [1999,6,18],[2000,3,18],[2001,3,17],[2002,3,17],[2003,8,17]
+  ])
+  assert.equal(rows.find(row=>row.c.id==='webvan').points.at(-1),null)
+  const split=profitMap(data,'operating','split')
+  assert.equal(split.hits,6)
+  assert.ok(split.rows.every(row=>row.points.some(p=>p?.match && p.r.net*p.r.operating<0)))
+  assert.deepEqual(split.columns.at(-1),{year:2003,profits:3,reported:6})
+})
+test('turnarounds require adjacent years, with a strictly positive and a strictly negative result',()=>{
+  const turned=metric=>profitMap(data,metric,'recovery').rows.find(row=>row.c.id==='amazon')
+  assert.equal(turned('net').points.find(p=>p?.match).r.year,2003)
+  assert.equal(turned('operating').points.find(p=>p?.match).r.year,2002)
+  const c={id:'custom',name:'Custom',years:[1999,2001,2002,2003,2004].map((year,i)=>({
+    year,revenue:100,net:[-2,1,0,-3,2][i],operating:0
+  }))}
+  const d=structuredClone(data)
+  d.companies.push(c)
+  const row=profitMap(d,'net','recovery').rows.find(r=>r.c.id==='custom')
+  assert.deepEqual(row.points.filter(p=>p?.match).map(p=>p.r.year),[2004])
+  assert.ok(!profitMap(d,'net','decline').rows.some(r=>r.c.id==='custom'))
+  assert.ok(!profitMap(d,'net','split').rows.some(r=>r.c.id==='custom'))
+})
+test('map cells keep the selected year, including after a comparison with limited coverage',()=>{
+  const state=selection(data,'#company=webvan&vs=ebay&year=2000')
+  const next=mapComparison(data,state,'cnet',2003)
+  assert.deepEqual(next,{company:'cnet',vs:'ebay',year:2003,metric:'net'})
+  for(const {c,points} of profitMap(data,'net').rows){
+    for(const p of points.filter(Boolean)){
+      const q=mapComparison(data,state,c.id,p.r.year)
+      assert.deepEqual(selection(data,q),q)
+      assert.equal(q.company,c.id)
+      assert.equal(q.year,p.r.year)
+    }
+  }
 })

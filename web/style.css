@@ -82,6 +82,40 @@ select{width:100%;font-size:16px}
 details{margin:20px 0;border-block:1px solid var(--line);padding:13px 0}
 summary{cursor:pointer;color:var(--gold);font-weight:600}
 .next{margin:32px 0}
+#showAtlas{background:var(--deep);color:var(--mint);font-weight:600}
+#showAtlas:hover{background:#1e404b}
+#atlas{scroll-margin-top:20px}
+.lenses{display:flex;gap:12px;flex-wrap:wrap}
+.lenses label{display:flex;align-items:center}
+.lenses select{width:auto}
+.gridScroll{overflow-x:auto}
+#atlas .key{font:14px/1.35 var(--mono);color:var(--soft);margin:14px 0 5px}
+#atlasTable{width:100%;border-spacing:4px;white-space:nowrap;font:600 14px/1.2 var(--mono);text-align:center}
+#atlasTable th{text-align:center;font-weight:600;padding:4px 0}
+#atlasTable th:first-child{text-align:left;font:600 15px/1.15 system-ui,sans-serif}
+#atlasTable td{padding:0;color:var(--soft)}
+#atlasTable tfoot td{color:var(--gold)}
+#atlasTable button{font:inherit;width:100%;min-height:32px;padding:3px 5px;background:var(--deep);border:1px solid transparent;border-radius:4px}
+#atlasTable button.plus{background:#14433e}
+#atlasTable button.minus{background:#412c2d}
+#atlasTable button.hit{box-shadow:inset 0 0 0 2px var(--gold)}
+#atlasTable button:hover,#atlasTable button:focus-visible{border-color:var(--ink)}
+#atlasTable button:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.sign{display:none}
+@media(max-width:960px){
+  #atlasTable{border-spacing:3px;font-size:12px}
+  #atlasTable th:first-child{font-size:13px}
+  #atlasTable button{min-height:38px;padding:2px}
+}
+@media(max-width:750px){
+  .dollars,.wideKey{display:none}
+  .sign{display:block;font-size:18px}
+  #atlasTable button{min-height:42px}
+  #atlasTable th:first-child{white-space:normal;width:28%}
+  .lenses{width:100%;gap:6px}
+  .lenses label{flex:1 1 100%;justify-content:space-between}
+  .lenses select{width:76%}
+}
 @media(max-width:780px){
   #stamp{display:none}
   .mast{padding:24px 0 16px}
@@ -105,8 +139,11 @@ summary{cursor:pointer;color:var(--gold);font-weight:600}
   .presets button{border-radius:6px;line-height:1.2;padding:7px;min-height:40px}
   .controls{padding-bottom:14px}
   .sheet{padding:12px 8px}
-  .sheet .value{font-size:clamp(17px,4.85vw,27px)}
-  .sheet h3{font-size:21px}
+  .sheet .value{font-size:clamp(15px,4.8vw,27px)}
+  .sheet h3{font-size:clamp(14px,4.5vw,21px);overflow-wrap:anywhere}
+  #atlas .key{font-size:12px}
+  #atlasTable{font-size:clamp(10px,2.8vw,12px);border-spacing:2px}
+  #atlasTable th:first-child{font-size:clamp(10px,2.85vw,13px)}
   .sheet .stat{display:grid;font-size:12px}
   .sheet .stat b{font-size:13px}
   #spread,.panel{padding:15px 10px}
@@ -127,6 +164,11 @@ summary{cursor:pointer;color:var(--gold);font-weight:600}
   .controls,.actions button,#stamp,.next,body>header,body>footer,#download,.bar,#legend{display:none}
   .peer{grid-template-columns:1fr 1fr}
   .sheet .value{font-size:30px}
+  #atlasTable button, #atlasTable button.minus, #atlasTable button.plus{background:white;min-height:20px;color:var(--ink)}
+  #atlasTable{font-size:11px}
+  .gridScroll{overflow:visible}
+  .dollars,.wideKey{display:inline}
+  .sign{display:none}
   .sheet{break-inside:avoid}
   .panel{break-inside:avoid}
 }

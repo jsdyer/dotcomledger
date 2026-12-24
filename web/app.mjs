@@ -1,4 +1,4 @@
-import {csv, compare, labels, ratio, record, selection, shareKey, validate, years} from './model.mjs'
+import {csv, compare, mapComparison, profitMap, labels, ratio, record, selection, shareKey, validate, years} from './model.mjs'
 
 const $ = id => document.getElementById(id)
 function el(tag, cls='', text='') {
@@ -42,9 +42,77 @@ function options(id, choices, chosen) {
   select.replaceChildren(...choices.map(([key,name])=>new Option(name,key)))
   select.value=String(chosen)
 }
+function drawMap(d,state,show) {
+  const {metric,year}=state
+  $('atlasMetric').value=metric
+  const filter=$('atlasFilter').value
+  const {rows,columns,hits}=profitMap(d,metric,filter)
+  const title=labels[metric].toLowerCase()
+  const messages={
+    all:'Choose a filter to find changes in profitability.',
+    recovery:'Gold outlines mark a '+title+' profit after a loss the previous year.',
+    decline:'Gold outlines mark a '+title+' loss after a profit the previous year.',
+    split:'Gold outlines mark years with a profit on one measure and a loss on the other.'
+  }
+  const intro=rows.length===1?'1 company':rows.length+' companies'
+  $('atlasSummary').textContent=rows.length ? intro+(hits?' · '+hits+(hits===1?' match':' matches'):'')+'. '+messages[filter] : 'No matches in the recorded years.'
+  const table=$('atlasTable')
+  table.hidden=!rows.length
+  table.replaceChildren()
+  if(!rows.length) return
+  const head=table.createTHead().insertRow()
+  head.append(el('th','','Company'))
+  for(const col of columns) head.append(el('th','',col.year))
+  const body=table.createTBody()
+  for(const {c,points} of rows) {
+    const tr=body.insertRow()
+    const name=el('th','',c.name)
+    name.scope='row'
+    tr.append(name)
+    const choices=[]
+    for(const p of points) {
+      const cell=tr.insertCell()
+      if(!p) {
+        cell.textContent='·'
+        cell.setAttribute('aria-label','No record')
+        continue
+      }
+      const {r,value,match}=p
+      const b=button('',()=>show(mapComparison(d,state,c.id,r.year),true))
+      b.className=shade(value)+(match?' hit':'')
+      b.dataset.year=r.year
+      const sign=value>0?'+':value<0?'−':'0'
+      const signed=money(value,2,true)
+      const desc=c.name+' · '+r.year+' · Net '+money(ratio(r,'net'),2,true)+' · Operating '+money(ratio(r,'operating'),2,true)+' per US$100'
+      b.setAttribute('aria-label',desc+(match?' · Filter match':'')+' · Compare')
+      b.title=desc
+      b.append(el('span','dollars',signed),el('span','sign',sign))
+      b.tabIndex=-1
+      b.onkeydown=e=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return
+        e.preventDefault()
+        const i=choices.indexOf(b)
+        const next=e.key==='Home'?choices[0]:e.key==='End'?choices.at(-1):choices[i+(e.key==='ArrowRight'?1:-1)]
+        if(next) {
+          b.tabIndex=-1
+          next.tabIndex=0
+          next.focus()
+        }
+      }
+      choices.push(b)
+      cell.append(b)
+    }
+    const first=choices.find(b=>b.classList.contains('hit'))||choices.find(b=>+b.dataset.year===year)||choices[0]
+    first.tabIndex=0
+  }
+  const foot=table.createTFoot().insertRow()
+  foot.append(el('th','','In profit'))
+  for(const {profits,reported} of columns) foot.append(el('td','',reported?profits+'/'+reported:'·'))
+}
+
 function ledger(d) {
   const calendar=years(d)
-  const all=d.companies
+  const all=[...d.companies].sort((a,b)=>a.name.localeCompare(b.name,'en'))
   const count=all.reduce((n,c)=>n+c.years.length,0)
   $('range').textContent=' · '+calendar[0]+'–'+calendar.at(-1)
   $('total').textContent=count
@@ -130,6 +198,7 @@ function ledger(d) {
     }
     const absent=all.filter(c=>!record(c,year)).map(c=>c.name)
     $('absent').textContent=absent.length?'No record in this selection for '+absent.join(', ')+' in '+year+'.':''
+    drawMap(d,state,show)
     if(jump) {
       $('spread').focus({preventScroll:true})
       $('spread').scrollIntoView({block:'start'})
@@ -140,6 +209,12 @@ function ledger(d) {
     const next={...state,[id]:v}
     if(id==='company'&&v===state.vs) next.vs=state.company
     show(next)
+  }
+  $('atlasFilter').onchange=()=>drawMap(d,state,show)
+  $('atlasMetric').onchange=()=>show({...state,metric:$('atlasMetric').value})
+  $('showAtlas').onclick=()=>{
+    $('atlas').focus({preventScroll:true})
+    $('atlas').scrollIntoView({block:'start'})
   }
   $('swap').onclick=()=>show({...state,company:state.vs,vs:state.company})
   $('share').onclick=async()=>{
